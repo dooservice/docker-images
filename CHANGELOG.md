@@ -7,6 +7,21 @@ server takes the platform with this build: one line per change and language (`- 
 agent does not sign a platform with a build that has no Novedades here, and reads that
 heading by name. The rest of an entry, when needed, is technical.
 
+## [20261123] — 2026-11-23
+
+Odoo 16.0 to 20.0; Postgres and the status page keep their revision.
+
+### Novedades
+- es: El acceso directo a Odoo desde el panel es más seguro: cada enlace abre solo la instancia para la que se creó.
+- en: Signing in to Odoo from the panel is safer: each link opens only the instance it was made for.
+- pt: O acesso direto ao Odoo pelo painel ficou mais seguro: cada link abre apenas a instância para a qual foi criado.
+- fr: L'accès direct à Odoo depuis le panneau est plus sûr : chaque lien n'ouvre que l'instance pour laquelle il a été créé.
+- it: L'accesso diretto a Odoo dal pannello è più sicuro: ogni link apre solo l'istanza per cui è stato creato.
+- de: Die Anmeldung bei Odoo aus dem Panel ist sicherer: Jeder Link öffnet nur die Instanz, für die er erstellt wurde.
+
+### Security
+- `dooservice_connect` refuses a link signed for another environment, once `odoo.conf` names its own (core 3.52.0).
+
 ## [20261113] — 2026-11-13
 
 Odoo 16.0 to 20.0; Postgres and the status page keep their revision.

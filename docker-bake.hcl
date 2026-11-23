@@ -33,11 +33,11 @@ variable "SOURCE_COMMIT" {
 variable "ADDONS_COMMITS" {
   type = map(string)
   default = {
-    "16.0" = "4514c57bd8b76219f2dd07815e9276e73752e686"
-    "17.0" = "f4081dfd0b891a3bb747c1461eaa45b5909544f0"
-    "18.0" = "a8f8ec7ca52104c346fcbb3b6365d0bf5ef7ea73"
-    "19.0" = "5f2d4489736599133751f9c5a309c6e10a36fb6e"
-    "20.0" = "c53251d19a30f00c5db499485202618eae06f6cf"
+    "16.0" = "feec78d76c3b9f365d642d7fb23b94730356928e"
+    "17.0" = "7f0735ce4dfba00f05d64cd1f06f782ffdaf0926"
+    "18.0" = "a88f2bb130ad29312bc487b31b3261fa77269ad7"
+    "19.0" = "38fb87bd1eedaf73be4835ced3dcb1efdc4094b3"
+    "20.0" = "d862c6a992b20f6e191567d50dbb2ca0065c0f79"
   }
 }
 

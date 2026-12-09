@@ -7,7 +7,7 @@ What the panel tells people about each build, in each language, is in
 
 ## [20261209-3] — 2026-12-09
 
-Odoo 16.0 to 20.0 consoles; Postgres and the status page keep 20261209-2.
+Odoo 16.0 to 20.0, Postgres and the status page, built again.
 
 ### Security
 - The console's opencode plugins carry cross-spawn 7.1.2: 7.1.0 left one of its advisories

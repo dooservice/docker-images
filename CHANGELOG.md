@@ -5,11 +5,15 @@ already had one. The format follows [Keep a Changelog](https://keepachangelog.co
 What the panel tells people about each build, in each language, is in
 [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
-## [20261209] — 2026-12-09
+## [20261209-2] — 2026-12-09
 
 Odoo 16.0 to 20.0, Postgres and the status page, rebuilt on their current base images.
 
 ### Security
+- The console's opencode plugins carry cross-spawn 7.1.0 instead of 7.0.6, for its advisories.
+- Postgres starts from the current `postgres:16` and applies Debian's security updates when
+  built (Kerberos, OpenSSL, glibc, zlib, zstd, apt).
+- The status page starts from the current `python:3.13-alpine` (OpenSSL, BusyBox, SQLite).
 - The console's opencode plugins carry toml 5.0.1 instead of 4.3.0, for its advisories
   (prototype pollution and denial of service when parsing TOML).
 

@@ -163,3 +163,6 @@ English; the rest of the entry is technical.
 `odoo`, `postgres` and `python` images, which keep their own licenses, and the skills in
 `operator/skills` are under the LGPL-3.0 of their own repository. Odoo is a trademark of
 Odoo S.A.; this project is not affiliated with or endorsed by Odoo S.A.
+
+"Dooservice" and its logo are trademarks and are not covered by the license: see
+[TRADEMARK.md](TRADEMARK.md). Contributions require the [Contributor License Agreement](CLA.md).

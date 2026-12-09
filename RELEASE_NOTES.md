@@ -8,6 +8,15 @@ Each build has one line per change and language (`- es: …`, `- en: …`, then 
 a platform with a build that has no notes here, and a text corrected here reaches the panel at
 the next signing.
 
+## [20261209-3] — 2026-12-09
+
+- es: La consola de cada entorno y la base de datos incluyen correcciones de seguridad; nada cambia en cómo trabajas.
+- en: Each environment's console and the database carry security fixes; nothing changes in how you work.
+- pt: O console de cada ambiente e o banco de dados trazem correções de segurança; nada muda na forma como você trabalha.
+- fr: La console de chaque environnement et la base de données intègrent des correctifs de sécurité ; rien ne change dans votre façon de travailler.
+- it: La console di ogni ambiente e il database includono correzioni di sicurezza; nulla cambia nel tuo modo di lavorare.
+- de: Die Konsole jeder Umgebung und die Datenbank enthalten Sicherheitskorrekturen; an deiner Arbeitsweise ändert sich nichts.
+
 ## [20261209-2] — 2026-12-09
 
 - es: La consola de cada entorno y la base de datos incluyen correcciones de seguridad; nada cambia en cómo trabajas.

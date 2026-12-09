@@ -5,6 +5,14 @@ already had one. The format follows [Keep a Changelog](https://keepachangelog.co
 What the panel tells people about each build, in each language, is in
 [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
+## [20261209-3] — 2026-12-09
+
+Odoo 16.0 to 20.0 consoles; Postgres and the status page keep 20261209-2.
+
+### Security
+- The console's opencode plugins carry cross-spawn 7.1.2: 7.1.0 left one of its advisories
+  open.
+
 ## [20261209-2] — 2026-12-09
 
 Odoo 16.0 to 20.0, Postgres and the status page, rebuilt on their current base images.

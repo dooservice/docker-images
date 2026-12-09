@@ -1,7 +1,9 @@
 # PostgreSQL 16 with pgvector, the database every environment of a server shares.
-FROM postgres:16@sha256:1beaa3084eee2676f20a9cd9928f0bf2c5bf674f8e49f81017912183d377c61c
+FROM postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
 
+# Debian's security updates land before the upstream image is rebuilt with them.
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends postgresql-"${PG_MAJOR}"-pgvector \
  && rm -rf /var/lib/apt/lists/*
 

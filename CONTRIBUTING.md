@@ -54,8 +54,8 @@ where a change needs them; do not run builds you do not need.
 
 ## Code rules
 
-- **English** in code, identifiers, docstrings, comments and commit messages. Spanish only
-  in the `es` lines of the changelog's Novedades.
+- **English** in code, identifiers, docstrings, comments, commit messages and the changelog.
+  Other languages only in the lines of RELEASE_NOTES.md.
 - **Small classes**: behaviour lives in a small class with one job; no loose module-level
   functions.
 - **No regular expressions**: validate with what the standard library offers or short,
@@ -86,14 +86,14 @@ right to submit it under this project's license, as the
 [Developer Certificate of Origin](https://developercertificate.org) describes. Add it with
 `git commit -s`.
 
-## Changelog
+## Changelog and release notes
 
-Every build gets an entry in [CHANGELOG.md](CHANGELOG.md) under its revision. When
-customers notice the change, the entry starts with `### Novedades`: one line per change
-and language, `- es:` and `- en:`, written for people who use Odoo. The agent reads that
-heading by name and does not sign a platform with a build that has none, so keep the
-heading and the format exactly. Technical sections (`### Added`, `### Changed`,
-`### Fixed`, `### Removed`, `### Security`) follow, in English.
+Every build gets an entry in [CHANGELOG.md](CHANGELOG.md) under its revision, in English, with
+the sections of Keep a Changelog (`### Added`, `### Changed`, `### Fixed`, `### Removed`,
+`### Security`). When customers notice the change, it also gets an entry in
+[RELEASE_NOTES.md](RELEASE_NOTES.md) under the same revision: one line per change and
+language, `- es:`, `- en:`, `- pt:`, `- fr:`, `- it:`, `- de:`, written for people who use
+Odoo. The agent does not sign a platform with a build that has none.
 
 ## Code of conduct
 

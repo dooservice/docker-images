@@ -16,6 +16,8 @@ ARG CLAUDE_CODE_VERSION=2.1.295
 ARG OPENCODE_VERSION=1.18.35
 ARG RTK_VERSION=0.48.0
 ARG RTK_SHA256=e4e650fa1677c0de2f6839a6040d7b17f312d32f163c402b75af70e9e5af1a91
+ARG TOML_VERSION=5.0.1
+ARG TOML_SHA512=12a60d03f62f50d9ddac0d81dceda88f32d0a1342b071799f5422343093cb75d287ba9fb77072507077d21d6504ce2b07babd65fe017b65e889ed5d16dea5dc5
 
 USER root
 
@@ -53,6 +55,16 @@ RUN chmod -R a+rX,go-w /opt/dooservice /etc/profile.d/dooservice.sh /etc/gitconf
  && usermod -d /home/dooservice dooservice \
  && python3 -m dooservice_console.build \
  && chmod -R a+rX /opt/dooservice/opencode-config
+
+# opencode's plugin brings effect, which still asks for toml 4; 5.0.1 fixes its advisories and
+# keeps the same parse API. Checked against the hash the npm registry publishes.
+RUN curl -fsSL "https://registry.npmjs.org/toml/-/toml-${TOML_VERSION}.tgz" -o /tmp/toml.tgz \
+ && echo "${TOML_SHA512}  /tmp/toml.tgz" | sha512sum -c - \
+ && rm -rf /opt/dooservice/opencode-config/node_modules/toml \
+ && mkdir /opt/dooservice/opencode-config/node_modules/toml \
+ && tar -xzf /tmp/toml.tgz --strip-components=1 --no-same-owner -C /opt/dooservice/opencode-config/node_modules/toml \
+ && chmod -R a+rX,go-w /opt/dooservice/opencode-config/node_modules/toml \
+ && rm /tmp/toml.tgz
 
 ENV ODOO_VERSION=${ODOO_VERSION} \
     DISABLE_AUTOUPDATER=1 \

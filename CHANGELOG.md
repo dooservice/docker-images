@@ -5,6 +5,12 @@ already had one. The format follows [Keep a Changelog](https://keepachangelog.co
 What the panel tells people about each build, in each language, is in
 [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
+## [Unreleased]
+
+### Security
+- The console's opencode plugins carry toml 5.0.1 instead of 4.3.0, for its advisories
+  (prototype pollution and denial of service when parsing TOML).
+
 ## [20261123] — 2026-11-23
 
 Odoo 16.0 to 20.0; Postgres and the status page keep their revision.

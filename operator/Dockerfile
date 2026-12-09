@@ -18,6 +18,8 @@ ARG RTK_VERSION=0.48.0
 ARG RTK_SHA256=e4e650fa1677c0de2f6839a6040d7b17f312d32f163c402b75af70e9e5af1a91
 ARG TOML_VERSION=5.0.1
 ARG TOML_SHA512=12a60d03f62f50d9ddac0d81dceda88f32d0a1342b071799f5422343093cb75d287ba9fb77072507077d21d6504ce2b07babd65fe017b65e889ed5d16dea5dc5
+ARG CROSS_SPAWN_VERSION=7.1.0
+ARG CROSS_SPAWN_SHA512=fcf1d4215d71fe164ba4937c2a6c95d9a6244fca65978463439f539a1c242fff41e0774eb65050da9a2cea207671f551ce91879371d79516bcb1d558acf8c863
 
 USER root
 
@@ -56,15 +58,19 @@ RUN chmod -R a+rX,go-w /opt/dooservice /etc/profile.d/dooservice.sh /etc/gitconf
  && python3 -m dooservice_console.build \
  && chmod -R a+rX /opt/dooservice/opencode-config
 
-# opencode's plugin brings effect, which still asks for toml 4; 5.0.1 fixes its advisories and
-# keeps the same parse API. Checked against the hash the npm registry publishes.
-RUN curl -fsSL "https://registry.npmjs.org/toml/-/toml-${TOML_VERSION}.tgz" -o /tmp/toml.tgz \
- && echo "${TOML_SHA512}  /tmp/toml.tgz" | sha512sum -c - \
- && rm -rf /opt/dooservice/opencode-config/node_modules/toml \
- && mkdir /opt/dooservice/opencode-config/node_modules/toml \
- && tar -xzf /tmp/toml.tgz --strip-components=1 --no-same-owner -C /opt/dooservice/opencode-config/node_modules/toml \
- && chmod -R a+rX,go-w /opt/dooservice/opencode-config/node_modules/toml \
- && rm /tmp/toml.tgz
+# Packages opencode's plugins pin below the release that fixes their advisories, swapped for
+# that release with the same API: toml 5.0.1 (effect still asks for 4) and cross-spawn 7.1.0.
+# Each is checked against the hash the npm registry publishes.
+RUN set -e; modules=/opt/dooservice/opencode-config/node_modules; \
+    for spec in "toml ${TOML_VERSION} ${TOML_SHA512}" "cross-spawn ${CROSS_SPAWN_VERSION} ${CROSS_SPAWN_SHA512}"; do \
+      set -- ${spec}; \
+      curl -fsSL "https://registry.npmjs.org/$1/-/$1-$2.tgz" -o /tmp/package.tgz; \
+      echo "$3  /tmp/package.tgz" | sha512sum -c -; \
+      rm -rf "${modules}/$1"; mkdir "${modules}/$1"; \
+      tar -xzf /tmp/package.tgz --strip-components=1 --no-same-owner -C "${modules}/$1"; \
+      chmod -R a+rX,go-w "${modules}/$1"; \
+      rm /tmp/package.tgz; \
+    done
 
 ENV ODOO_VERSION=${ODOO_VERSION} \
     DISABLE_AUTOUPDATER=1 \

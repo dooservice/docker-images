@@ -1,4 +1,4 @@
-FROM python:3.13-alpine@sha256:7984cf56ceaddebe4fefeb75d64000b9f45d8b77b11a09b24524da6cdc3af0c8
+FROM python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
 
 # The page runs on the standard library alone: pip, and the msgpack, urllib3 and setuptools
 # it vendors, would only be code nobody runs and advisories nobody needs.

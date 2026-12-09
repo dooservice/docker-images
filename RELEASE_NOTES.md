@@ -8,6 +8,15 @@ Each build has one line per change and language (`- es: …`, `- en: …`, then 
 a platform with a build that has no notes here, and a text corrected here reaches the panel at
 the next signing.
 
+## [20261209] — 2026-12-09
+
+- es: La consola de cada entorno incluye una corrección de seguridad en sus herramientas de IA; nada cambia en cómo trabajas.
+- en: Each environment's console carries a security fix in its AI tools; nothing changes in how you work.
+- pt: O console de cada ambiente traz uma correção de segurança nas suas ferramentas de IA; nada muda na forma como você trabalha.
+- fr: La console de chaque environnement intègre un correctif de sécurité dans ses outils d'IA ; rien ne change dans votre façon de travailler.
+- it: La console di ogni ambiente include una correzione di sicurezza nei suoi strumenti di IA; nulla cambia nel tuo modo di lavorare.
+- de: Die Konsole jeder Umgebung enthält eine Sicherheitskorrektur in ihren KI-Werkzeugen; an deiner Arbeitsweise ändert sich nichts.
+
 ## [20261123] — 2026-11-23
 
 - es: El acceso directo a Odoo desde el panel es más seguro: cada enlace abre solo la instancia para la que se creó.

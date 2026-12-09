@@ -18,8 +18,8 @@ ARG RTK_VERSION=0.48.0
 ARG RTK_SHA256=e4e650fa1677c0de2f6839a6040d7b17f312d32f163c402b75af70e9e5af1a91
 ARG TOML_VERSION=5.0.1
 ARG TOML_SHA512=12a60d03f62f50d9ddac0d81dceda88f32d0a1342b071799f5422343093cb75d287ba9fb77072507077d21d6504ce2b07babd65fe017b65e889ed5d16dea5dc5
-ARG CROSS_SPAWN_VERSION=7.1.0
-ARG CROSS_SPAWN_SHA512=fcf1d4215d71fe164ba4937c2a6c95d9a6244fca65978463439f539a1c242fff41e0774eb65050da9a2cea207671f551ce91879371d79516bcb1d558acf8c863
+ARG CROSS_SPAWN_VERSION=7.1.2
+ARG CROSS_SPAWN_SHA512=f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e
 
 USER root
 
@@ -59,7 +59,7 @@ RUN chmod -R a+rX,go-w /opt/dooservice /etc/profile.d/dooservice.sh /etc/gitconf
  && chmod -R a+rX /opt/dooservice/opencode-config
 
 # Packages opencode's plugins pin below the release that fixes their advisories, swapped for
-# that release with the same API: toml 5.0.1 (effect still asks for 4) and cross-spawn 7.1.0.
+# that release with the same API: toml 5.0.1 (effect still asks for 4) and cross-spawn 7.1.2.
 # Each is checked against the hash the npm registry publishes.
 RUN set -e; modules=/opt/dooservice/opencode-config/node_modules; \
     for spec in "toml ${TOML_VERSION} ${TOML_SHA512}" "cross-spawn ${CROSS_SPAWN_VERSION} ${CROSS_SPAWN_SHA512}"; do \

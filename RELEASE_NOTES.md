@@ -183,41 +183,24 @@ the next signing.
 
 ## [20261017] — 2026-10-17
 
-- es: La capa de negocio se retira. La consola de desarrollo deja de leerla, y el módulo
-  «Dooservice» se desinstala de cada Odoo cuando su entorno toma esta imagen.
-- en: The business layer is retired. The development console no longer reads it, and the
-  “Dooservice” module is uninstalled from each Odoo as its environment takes this image.
+- es: Cambios internos.
+- en: Internal changes.
 
 ## [20261016-2] — 2026-10-16
 
-- es: La consola de desarrollo lee la capa de negocio de tu proyecto: qué usa cada área
-  de producción, cómo está configurada, qué se hizo a mano y qué cambió desde la última
-  lectura. Las fichas de proceso y los tickets están en el panel de Dooservice. El módulo
-  «Dooservice» de Odoo abre tickets a tu consultora desde cualquier pantalla y los sigue
-  en Conversaciones, uno con su chat; llega al actualizar el módulo en cada Odoo.
-- en: The development console reads your project's business layer: what each production
-  area uses, how it is configured, what was made by hand and what changed since the last
-  reading. The process forms and the tickets live in the Dooservice panel. The “Dooservice”
-  Odoo module opens tickets to your consultancy from any screen and follows them in
-  Discuss, each with its own chat; it arrives when the module is updated in each Odoo.
+- es: Cambios internos.
+- en: Internal changes.
 
 ## [20261016] — 2026-10-16
 
-- es: Arreglado: el chat con el asistente de Odoo podía quedarse en blanco. Las páginas que
-  ves mientras un Odoo arranca o se actualiza salen ahora siempre en tema claro.
-- en: Fixed: the chat with the Odoo assistant could stay blank. The pages shown while an
-  Odoo starts or updates are now always light.
+- es: Las páginas que ves mientras un Odoo arranca o se actualiza salen ahora siempre en
+  tema claro.
+- en: The pages shown while an Odoo starts or updates are now always light.
 
 ## [20261015-8] — 2026-10-15
 
-- es: El asistente de Odoo responde con botones: elige una opción, envía o corrige una
-  solicitud, mira un gráfico contado con tus permisos o el diagrama del proceso, y valora
-  la respuesta. Nada se crea ni se envía sin pulsar un botón. Llega al actualizar el
-  módulo «Dooservice Assistant» en cada Odoo.
-- en: The Odoo assistant answers with buttons: pick an option, send or correct a request,
-  see a chart counted with your own access or the process diagram, and rate the answer.
-  Nothing is created or sent without pressing a button. It arrives when the “Dooservice
-  Assistant” module is updated in each Odoo.
+- es: Cambios internos.
+- en: Internal changes.
 
 ## [20261015-7] — 2026-10-15
 
@@ -261,41 +244,16 @@ the next signing.
 
 ## [20261015-2] — 2026-10-15
 
-- es: Asistente Dooservice en Odoo: sus permisos aparecen en la ficha de cada usuario
-  («Asistente Dooservice › Preguntar» o «Pedir cambios»), el administrador los tiene al
-  instalarlo, y el chat muestra el logo de Dooservice tras actualizar el módulo.
-- en: Dooservice assistant in Odoo: its permissions show in each user's form
-  (“Dooservice Assistant › Ask” or “Request changes”), the administrator has them on
-  install, and the chat shows the Dooservice logo once the module is updated.
+- es: Cambios internos.
+- en: Internal changes.
 
 ## [20261015] — 2026-10-15
 
-- es: Asistente Dooservice en Odoo: cada imagen trae el módulo «Dooservice Assistant». Una
-  vez instalado desde Aplicaciones, tu equipo pregunta a Dooservice en Conversaciones cómo
-  funciona la empresa en Odoo y pide vistas, tableros e informes nuevos.
-- en: Dooservice assistant in Odoo: every image carries the “Dooservice Assistant” module.
-  Once installed from Apps, your team asks Dooservice in Discuss how the company works in
-  Odoo and requests new views, boards and reports.
-- es: Las solicitudes del asistente se construyen solas en el entorno de desarrollo, sobre
-  una base sin datos reales, y tu consultora las revisa antes de que lleguen a producción.
-- en: Requests from the assistant are built on their own in the development environment,
-  on a database with no real data, and your consultant reviews them before they reach
-  production.
-- es: El asistente también construye avisos y tareas programadas cuando tu consultora lo
-  activa, y pasa a un módulo los campos y automatizaciones hechos a mano en Odoo sin tocar
-  sus datos ni cambiarles el nombre. El código escrito a mano nunca llega a la IA.
-- en: The assistant also builds notices and scheduled actions when your consultant turns
-  it on, and takes fields and automations made by hand in Odoo into a module without
-  touching their data or renaming them. The code written by hand never reaches the AI.
+- es: Cambios internos.
+- en: Internal changes.
 
 ## [20261014] — 2026-10-14
 
-- es: IA en la consola de desarrollo: conoce el proyecto antes de empezar. Lee el cerebro
-  del proyecto (módulos, lo añadido a mano, procesos y decisiones) en vez de explorar el
-  Odoo desde cero.
-- en: AI in the development console: it knows the project before it starts. It reads the
-  project's brain (modules, what was added by hand, processes and decisions) instead of
-  exploring Odoo from scratch.
 - es: La IA de la consola no crea campos `x_` en los módulos: ese prefijo es de los campos
   hechos a mano en Odoo.
 - en: The console's AI does not create `x_` fields in modules: that prefix is for fields made

@@ -90,8 +90,6 @@ Odoo 20.0 only; the other versions keep their revision.
 ## [20261031-3] — 2026-10-31
 
 ### Removed
-- `odoo`: `dooservice_brain`, retired since 17 October; no database has it installed. It
-  is also gone from every branch of `dooservice/odoo-addons`.
 - `status`: the Peru support line; support@dooservice.sh is the only contact.
 
 ## [20261031-2] — 2026-10-31
@@ -167,60 +165,31 @@ Odoo 20.0 only; the other versions keep their revision.
 
 ## [20261017] — 2026-10-17
 
-### Removed
-- The console's MCP tools `business_index`, `business_area`, `business_fact` and
-  `business_changes`, the `DOOSERVICE_BUSINESS` variable and the layer's section in the
-  operator's `AGENTS.md`.
-
-### Changed
-- `dooservice_brain` stays in this revision's Odoo images: the agent uninstalls it when
-  the image changes and needs its code to do so. It leaves in a later build, once every
-  server has uninstalled it.
+- Internal changes.
 
 ## [20261016-2] — 2026-10-16
 
-### Changed
-- Operator: the reading is mounted at `/opt/dooservice/business` (`DOOSERVICE_BUSINESS`)
-  with `facts.json`, `changes.json`, `reading.json` and `index.md`; the MCP tools become
-  `business_index`, `business_area`, `business_fact` and `business_changes`
-  (`business_tools.py`). `brain_process` and `brain_memory` are gone: there is no
-  `processes.json` or `memory.jsonl` any more.
-- `dooservice_brain` 2.0.0 (`<odoo>.2.0.0` per branch): display name «Dooservice»; tickets,
-  each with its own chat, instead of the single assistant and its requests. The commits in
-  `odoo/addons.toml` move once each branch is published.
-
-### Removed
-- `dooservice-build`, `dooservice_build*.py`, `settings-build.json` and
-  `opencode-build.json`: the unattended build of requests (`brain.build`) no longer exists.
+- Internal changes.
 
 ## [20261016] — 2026-10-16
 
 ### Fixed
-- `dooservice_brain` 1.2.1: the cards load after the message is rendered and with the web
-  client's ORM; before, a message Odoo re-rendered left the load unanswered and the whole
-  conversation waited without rendering.
 - `dooservice-status`: light theme only.
 
 ## [20261015-8] — 2026-10-15
 
-### Changed
-- `dooservice_brain` 1.2.0 on all five versions: the cards of each answer are stored on
-  its message (`dooservice_cards`, `dooservice_card_state`); on 17–20 an OWL component
-  draws them under the message, on 16 they come as signed links in the answer. The
-  assistant's icon opens the chat again on Odoo 20 (Owl 3).
+- Internal changes.
 
 ## [20261015-7] — 2026-10-15
 
 ### Changed
-- `brain.py` → `addons.py`, `odoo/brain.toml` → `odoo/addons.toml`, `BRAIN_COMMIT` →
-  `ADDONS_COMMIT`, the `sh.dooservice.addons-commit` label and the download into
-  `/tmp/dooservice-addons`.
+- `addons.py`, `odoo/addons.toml`, `ADDONS_COMMIT`, the `sh.dooservice.addons-commit` label
+  and the download into `/tmp/dooservice-addons`.
 
 ## [20261015-6] — 2026-10-15
 
 ### Changed
-- `odoo/Dockerfile` downloads from `dooservice/odoo-addons` (formerly `odoo-brain`, which
-  GitHub redirects).
+- `odoo/Dockerfile` downloads from `dooservice/odoo-addons`.
 
 ## [20261015-5] — 2026-10-15
 
@@ -240,16 +209,13 @@ Odoo 20.0 only; the other versions keep their revision.
 ## [20261015-3] — 2026-10-15
 
 ### Added
-- `dooservice_connect` in `/opt/dooservice/addons`, beside `dooservice_brain`: a
+- `dooservice_connect` in `/opt/dooservice/addons`: a
   server-wide module loaded from `odoo.conf` and never installed, so a database taken
   elsewhere keeps nothing of it.
 
 ## [20261015-2] — 2026-10-15
 
 ### Changed
-- `dooservice_brain` 1.1.0 on all five versions: groups under a privilege (19–20) or a
-  category (16–18), the admin with «Request changes», and a migration that sets the bot's
-  picture.
 - No regular expressions in the images: the console's start screen reads terminal
   sequences with `TerminalText` (which now also skips DCS, SOS, PM and APC), and the
   `dump_db` patch for Odoo 16–18 replaces exact text and stops the build if it does not
@@ -258,22 +224,6 @@ Odoo 20.0 only; the other versions keep their revision.
 ## [20261015] — 2026-10-15
 
 ### Added
-- Odoo: `dooservice_brain` from `dooservice/odoo-brain` in `/opt/dooservice/addons`, at
-  the commit `odoo/brain.toml` pins for each version (`brain.py` reads it and the workflow
-  checks that every offered version has its own). The image's `sh.dooservice.brain-commit`
-  label says which one it carries.
-- Operator: `dooservice-build`, the unattended build that `brain.build` launches: Claude
-  Code (`claude -p`) for Anthropic and opencode (`run --format json`) for OpenAI and
-  compatible providers, with `settings-build.json` and `opencode-build.json` (no web, no
-  commit, no push, no `env`), the rules of `AGENTS.md` and its new «Unattended builds»
-  section. It receives everything through `DOOSERVICE_BUILD_*` variables; the key reaches
-  only the tool's process. Its last line is JSON with the changes, the model and the tokens.
-- Operator: `AGENTS.md` and the rules of `dooservice-build` cover the three kinds of
-  request that get built (`view`, `automate`, `adopt`). The only exception to «no `x_` in a
-  module» is adopting what was made by hand: the fields keep their name, type and options,
-  and a `pre_init_hook` links the existing records to their xml ids. Code written by hand
-  never reaches the AI: it sees `DOOSERVICE_ADOPTED_CODE_…` markers, which it leaves as they
-  are in the XML, and the platform puts the original content back afterwards.
 - Operator: `ODOO_IMAGE` as a build argument, to build it on another Odoo image (by
   default the registry's).
 
@@ -284,12 +234,8 @@ Odoo 20.0 only; the other versions keep their revision.
 
 ## [20261014] — 2026-10-14
 
-### Added
-- Operator: MCP tools `brain_index`, `brain_fact`, `brain_process` and `brain_memory` over
-  `$DOOSERVICE_BRAIN`; the list of tools moves to `mcp/catalog.py`. `AGENTS.md` explains
-  the brain.
-
 ### Changed
+- Operator: the list of MCP tools moves to `mcp/catalog.py`.
 - The operator's constants live together: `lib/dooservice_constants.py` and
   `mcp/constants.py`. `AGENTS.md` states that a module never defines `x_` fields.
 

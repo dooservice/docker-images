@@ -272,8 +272,7 @@ Odoo 20.0 only; the other versions keep their revision.
 ### Changed
 - One AI session (`Workspace` in `dooservice_ai.py`): one set of instructions in
   `AGENTS.md`; with no repository, `settings-no-repository.json` and
-  `opencode-no-repository.json` with file editing turned off. `CONFIGURATION.md` is gone
-  and `DOOSERVICE_AI_MODE_CHOSEN` is no longer read.
+  `opencode-no-repository.json` with file editing turned off.
 - `psql` read only in every AI session (`DOOSERVICE_AI_SESSION`); `odoo-bin` refuses
   `--addons-path` only when there is no repository.
 - The `odoo-reference` skill (generated from each version's code) and recipes in

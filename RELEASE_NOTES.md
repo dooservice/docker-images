@@ -285,16 +285,11 @@ the next signing.
 
 ## [20261012] — 2026-10-12
 
-- es: Consola: la IA ya no pide elegir entre modo código y funcional. Configura Odoo y,
-  cuando hace falta código, te lo propone y espera tu confirmación antes de escribirlo.
 - es: Consola: la IA conoce lo que tiene tu versión de Odoo —modelos, campos, ajustes y
   vistas— y trae recetas para empresas, usuarios, impuestos, secuencias, correos,
   automatizaciones, inventario y listas de precios.
 - es: Consola: la IA lee y cambia Odoo con herramientas propias, más rápidas y seguras que
   la terminal, y pide tu confirmación antes de cambios amplios, de permisos o contables.
-- en: Console: the AI no longer asks you to choose between code and functional mode. It
-  configures Odoo and, when code is needed, proposes it and waits for your yes before
-  writing it.
 - en: Console: the AI knows what your Odoo version has —models, fields, settings and
   views— and brings recipes for companies, users, taxes, sequences, emails, automations,
   inventory and pricelists.
@@ -317,10 +312,8 @@ the next signing.
 
 ## [20261009-2] — 2026-10-09
 
-- es: Consola: el asistente de IA incorpora un modo código (repositorio y pull requests) y un
-  modo funcional (configuración), con skills de Odoo para cada versión.
-- en: Console: the AI assistant offers a code mode (repository and pull requests) and a
-  functional mode (configuration), with Odoo skills for each version.
+- es: Cambios internos.
+- en: Internal changes.
 
 ## [20261009] — 2026-10-09
 

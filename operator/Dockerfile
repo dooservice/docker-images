@@ -66,7 +66,7 @@ RUN set -e; modules=/opt/dooservice/opencode-config/node_modules; \
       set -- ${spec}; \
       curl -fsSL "https://registry.npmjs.org/$1/-/$1-$2.tgz" -o /tmp/package.tgz; \
       echo "$3  /tmp/package.tgz" | sha512sum -c -; \
-      rm -rf "${modules}/$1"; mkdir "${modules}/$1"; \
+      rm -rf "${modules:?}/${1:?}"; mkdir "${modules}/$1"; \
       tar -xzf /tmp/package.tgz --strip-components=1 --no-same-owner -C "${modules}/$1"; \
       chmod -R a+rX,go-w "${modules}/$1"; \
       rm /tmp/package.tgz; \

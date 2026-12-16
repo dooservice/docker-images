@@ -8,6 +8,15 @@ Each build has one line per change and language (`- es: …`, `- en: …`, then 
 a platform with a build that has no notes here, and a text corrected here reaches the panel at
 the next signing.
 
+## [20261216] — 2026-12-16
+
+- es: Tu IA puede leer Odoo con tu propio usuario y tus permisos, después de que lo autorices dentro de Odoo.
+- en: Your AI can read Odoo as your own user, with your permissions, once you authorize it inside Odoo.
+- pt: Sua IA pode ler o Odoo com o seu próprio usuário e as suas permissões, depois que você autorizar dentro do Odoo.
+- fr: Votre IA peut lire Odoo avec votre propre utilisateur et vos droits, une fois que vous l'avez autorisée dans Odoo.
+- it: La tua IA può leggere Odoo con il tuo utente e i tuoi permessi, dopo che l'hai autorizzata dentro Odoo.
+- de: Deine KI kann Odoo mit deinem eigenen Benutzer und deinen Rechten lesen, sobald du es in Odoo erlaubst.
+
 ## [20261209-3] — 2026-12-09
 
 - es: La consola de cada entorno y la base de datos incluyen correcciones de seguridad; nada cambia en cómo trabajas.

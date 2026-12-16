@@ -5,6 +5,15 @@ already had one. The format follows [Keep a Changelog](https://keepachangelog.co
 What the panel tells people about each build, in each language, is in
 [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
+## [20261216] — 2026-12-16
+
+Odoo 16.0 to 20.0; Postgres and the status page keep their revision.
+
+### Added
+- `dooservice_connect` lets a person authorize the platform's AI to read and use Odoo as their
+  own Odoo user, with that user's rights, at `/_dooservice/authorize`; the agent carries each
+  operation, signed by the platform, to `/_dooservice/query`.
+
 ## [20261209-3] — 2026-12-09
 
 Odoo 16.0 to 20.0, Postgres and the status page, built again.
